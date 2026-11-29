@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.local
+*.key
+
+# Local KB indexes & caches (rebuilt locally per machine)
+.qmd/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Large binary PDFs (keep converted Markdown tracked; uncomment below to ignore raw PDFs)
+# raw/pdfs/*.pdf
+
+# Lab runtime volumes
+labs/**/data/
+labs/**/volumes/
+labs/**/neo4j_data/
+labs/**/surreal_data/
+labs/**/n8n_data/
+
+# OS
+.DS_Store
+Thumbs.db

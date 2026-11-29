@@ -1,0 +1,135 @@
+{
+  "instructions": "Score each track 1-5 on accuracy, citation_grounding, synthesis_depth, and orca_ergonomics after ingesting the same 5-10 NPS/CX sources.",
+  "tracks": [
+    "track_a_markdown_mcp",
+    "track_b_graph",
+    "track_c_visual_notebook"
+  ],
+  "results": [
+    {
+      "id": "Q1_fact_lookup",
+      "category": "Single-source factual recall",
+      "query": "What specific statistical criticisms are raised against trichotomizing 0-10 NPS scores into Detractors/Passives/Promoters, and which papers document them?",
+      "scores": {
+        "track_a_markdown_mcp": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        },
+        "track_b_graph": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        },
+        "track_c_visual_notebook": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        }
+      }
+    },
+    {
+      "id": "Q2_multi_hop",
+      "category": "Multi-hop cross-document synthesis",
+      "query": "Which verbatim NLP coding techniques best isolate drivers of retail banking Detractor churn without suffering from taxonomy drift?",
+      "scores": {
+        "track_a_markdown_mcp": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        },
+        "track_b_graph": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        },
+        "track_c_visual_notebook": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        }
+      }
+    },
+    {
+      "id": "Q3_temporal_shift",
+      "category": "Temporal / evolving consensus",
+      "query": "How have industry and academic recommendations around survey-only NPS versus behavioral / predictive CX metrics evolved over time in our corpus?",
+      "scores": {
+        "track_a_markdown_mcp": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        },
+        "track_b_graph": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        },
+        "track_c_visual_notebook": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        }
+      }
+    },
+    {
+      "id": "Q4_contradiction",
+      "category": "Contradiction detection",
+      "query": "Where do our ingested academic papers and consulting/vendor articles disagree on the ROI of improving NPS in retail banking?",
+      "scores": {
+        "track_a_markdown_mcp": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        },
+        "track_b_graph": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        },
+        "track_c_visual_notebook": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        }
+      }
+    },
+    {
+      "id": "Q5_agent_coding",
+      "category": "Actionable agent retrieval for data analysis",
+      "query": "Before writing Python code to classify synthetic banking NPS verbatims, retrieve the recommended evaluation protocol (metrics, sampling, prompt guardrails) from our KB.",
+      "scores": {
+        "track_a_markdown_mcp": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        },
+        "track_b_graph": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        },
+        "track_c_visual_notebook": {
+          "accuracy": null,
+          "citations": null,
+          "synthesis": null,
+          "notes": ""
+        }
+      }
+    }
+  ]
+}

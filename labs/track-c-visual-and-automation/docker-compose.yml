@@ -1,0 +1,56 @@
+services:
+  # --- Profile: notebook (Open Notebook = self-hosted NotebookLM alternative) ---
+  surrealdb:
+    image: surrealdb/surrealdb:v2
+    container_name: nps-kb-surrealdb
+    profiles: ["notebook"]
+    command: start --log info --user root --pass root rocksdb:/mydata/mydatabase.db
+    volumes:
+      - ./surreal_data:/mydata
+    ports:
+      - "8000:8000"
+
+  open_notebook:
+    image: lfnovo/open_notebook:v1-latest
+    container_name: nps-kb-open-notebook
+    profiles: ["notebook"]
+    depends_on:
+      - surrealdb
+    ports:
+      - "8502:8502"   # Web UI
+      - "5055:5055"   # REST API
+    environment:
+      OPEN_NOTEBOOK_ENCRYPTION_KEY: ${OPEN_NOTEBOOK_ENCRYPTION_KEY:-replace-with-openssl-rand-hex-32}
+      SURREAL_URL: ws://surrealdb:8000/rpc
+      SURREAL_USER: root
+      SURREAL_PASSWORD: root
+      SURREAL_NAMESPACE: open_notebook
+      SURREAL_DATABASE: open_notebook
+    volumes:
+      - ./data/open_notebook:/app/data
+
+  # --- Profile: automation (n8n = visual workflow + AI Agent + MCP nodes) ---
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: nps-kb-n8n
+    profiles: ["automation"]
+    ports:
+      - "5678:5678"
+    environment:
+      GENERIC_TIMEZONE: ${TIMEZONE:-UTC}
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+      - ../../wiki:/workspace/wiki:ro
+
+  # --- Profile: search (SearXNG = private metasearch engine with JSON API) ---
+  searxng:
+    image: searxng/searxng:latest
+    container_name: nps-kb-searxng
+    profiles: ["search"]
+    ports:
+      - "8080:8080"
+    environment:
+      SEARXNG_BASE_URL: http://localhost:8080/
+    volumes:
+      - ./data/searxng:/etc/searxng
