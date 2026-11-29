@@ -49,3 +49,5 @@ Liskowski and Jankowski introduce Arctic-ABSA, demonstrating that task-adapted c
 
 ## Linked Topics
 - [[topics/verbatim-nlp-and-llm-coding]]
+- [[topics/cx-to-business-outcomes-banking]]
+- [[topics/nps-methodology-and-critiques]]

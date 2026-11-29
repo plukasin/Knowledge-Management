@@ -46,3 +46,4 @@ TopicGPT replaces bag-of-words topic models (LDA, SeededLDA) and embedding clust
 
 ## Linked Topics
 - [[topics/verbatim-nlp-and-llm-coding]]
+- [[topics/nps-methodology-and-critiques]]

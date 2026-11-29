@@ -47,3 +47,4 @@ Rollo Grayson (Global Head of Products, Customer Experience at Ipsos) analyzes h
 ## Linked Topics
 - [[topics/nps-methodology-and-critiques]]
 - [[topics/cx-to-business-outcomes-banking]]
+- [[topics/verbatim-nlp-and-llm-coding]]
