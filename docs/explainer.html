@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NPS &amp; CX Knowledge Management — Explainer &amp; Review Guide</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --surface: #f0f3f6;
+      --border: #d0d7de;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --code: #0550ae;
+      --primary: #0969da;
+      --primary-fg: #ffffff;
+      --success: #1a7f37;
+      --warning: #9a6700;
+      --error: #cf222e;
+      --chart-1: #0969da;
+      --chart-2: #8250df;
+      --chart-3: #1a7f37;
+      --chart-4: #bf3989;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 2px rgba(31, 35, 40, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --card: #161b22;
+      --surface: #21262d;
+      --border: #30363d;
+      --fg: #e6edf3;
+      --muted: #8b949e;
+      --code: #79c0ff;
+      --primary: #4493f8;
+      --primary-fg: #0d1117;
+      --success: #3fb950;
+      --warning: #d29922;
+      --error: #f85149;
+      --chart-1: #58a6ff;
+      --chart-2: #bc8cff;
+      --chart-3: #3fb950;
+      --chart-4: #f778ba;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      color: var(--code);
+      background: var(--surface);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .subcard {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+    }
+
+    .badge-success {
+      border-color: var(--success);
+      color: var(--success);
+      background: transparent;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13.5px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    .header-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+    }
+
+    .btn:hover { border-color: var(--primary); }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 112px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.25s ease;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      margin: 2px 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--fg); border-color: var(--primary); }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .tab-panel { display: flex; flex-direction: column; gap: 18px; }
+    .hidden { display: none !important; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .pill-btn {
+      font-family: inherit;
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .search-input {
+      width: 260px;
+      max-width: 100%;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { width: 100%; min-width: 680px; height: auto; display: block; }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item input:checked + .check-body .check-title {
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+
+    .check-title { font-size: 13.5px; font-weight: 500; }
+
+    .source-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .source-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 1px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    ul.clean-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .header-controls { align-items: flex-start; width: 100%; flex-direction: row; justify-content: space-between; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="card">
+      <div class="header-top">
+        <div style="max-width: 720px;">
+          <div class="badges">
+            <span class="badge">plukasin/Knowledge-Management</span>
+            <span class="badge badge-success">kb_health.py: 0 errors · 0 warnings</span>
+          </div>
+          <h1>AI Knowledge Management Explainer &amp; Deep-Dive Review Workbench</h1>
+          <p class="text-sm muted">
+            A standalone interactive guide explaining Knowledge Management for AI agents, how your 3-agent Orca.dev research sprint worked, and how to systematically audit the 15 newly ingested NPS &amp; Retail Banking CX sources.
+          </p>
+        </div>
+
+        <div class="header-controls">
+          <button id="theme-toggle" class="btn" type="button">Switch Theme</button>
+          <div class="progress-wrap">
+            <span>Review:</span>
+            <div class="progress-track">
+              <div id="header-progress-bar" class="progress-fill"></div>
+            </div>
+            <span id="header-progress-text" class="mono" style="color: var(--fg); font-weight: 600;">0 / 12</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-grid">
+        <div class="subcard">
+          <div class="text-xs muted">Verified Sources Captured</div>
+          <div class="kpi-value">15</div>
+          <div class="text-xs muted">10 Docling PDFs · 5 Web</div>
+        </div>
+        <div class="subcard">
+          <div class="text-xs muted">Compiled Wiki Notes</div>
+          <div class="kpi-value">20</div>
+          <div class="text-xs muted">3 Topics · 15 Notes · 2 Ops</div>
+        </div>
+        <div class="subcard">
+          <div class="text-xs muted">Validated Wikilinks</div>
+          <div class="kpi-value" style="color: var(--chart-1);">203</div>
+          <div class="text-xs muted">Cross-topic reconciled</div>
+        </div>
+        <div class="subcard">
+          <div class="text-xs muted">Raw Evidence Preserved</div>
+          <div class="kpi-value">~910 KB</div>
+          <div class="text-xs muted">15/15 raw provenance OK</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="intro">1. Intro to AI KM</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="review">2. Guided Review Checklist</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="corpus">3. Explore 15 Sources</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="synthesis">4. Key Tensions &amp; Gaps</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="next">5. Multi-Track Roadmap</button>
+    </nav>
+
+    <!-- TAB 1: INTRO -->
+    <section id="tab-intro" class="tab-panel">
+      <div class="card stack">
+        <div>
+          <h2>What Is Knowledge Management for AI Agents?</h2>
+          <p class="text-sm muted">
+            Most AI workflows hit a ceiling because insights evaporate the moment a chat closes. Knowledge Management (KM) turns one-off conversations into a <strong>persistent, inspectable, compounding research brain</strong> shared by both you and your agents.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <span class="text-xs muted" style="font-weight: 600; text-transform: uppercase;">Stage 1 · Ephemeral</span>
+              <span class="badge">Before</span>
+            </div>
+            <h3>Ad-Hoc Chat &amp; Copy-Paste</h3>
+            <p class="text-xs muted">
+              Every session starts from zero. You manually paste logs/context into a chat UI, copy JSON out, and verify links yourself. Hard to track contradictions or reuse insights during data analysis.
+            </p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <span class="text-xs muted" style="font-weight: 600; text-transform: uppercase;">Stage 2 · Passive</span>
+              <span class="badge">Naive RAG</span>
+            </div>
+            <h3>Chunk-and-Embed Vector Dump</h3>
+            <p class="text-xs muted">
+              PDFs are sliced into 500-token chunks in a vector DB. Better lookup, but the LLM re-derives synthesis from scratch on every query, misses cross-paper contradictions, and struggles to evolve beliefs over time.
+            </p>
+          </div>
+
+          <div class="subcard stack-sm" style="border: 2px solid var(--primary);">
+            <div class="row-between">
+              <span class="text-xs" style="font-weight: 600; text-transform: uppercase; color: var(--primary);">Stage 3 · Compounding</span>
+              <span class="badge" style="background: var(--primary); color: var(--primary-fg); border-color: var(--primary);">What We Built</span>
+            </div>
+            <h3>Compiled "LLM Wiki" + Graphs + MCP</h3>
+            <p class="text-xs muted">
+              Agents capture immutable raw evidence once (<code>raw/</code>), compile structured notes &amp; living topic syntheses (<code>wiki/</code>), preserve contradictions with dates, and query that brain over MCP during coding &amp; analysis.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture Diagram -->
+      <div class="card stack">
+        <div>
+          <h2>How Your First 3-Agent Orca.dev Sprint Worked</h2>
+          <p class="text-xs muted">
+            Each agent worked in an isolated Git worktree, staged index/log entries in temporary <code>_incoming_*.md</code> files to avoid merge conflicts, and a reconciliation step stitched everything into one cross-linked graph.
+          </p>
+        </div>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 920 270" role="img" aria-label="Multi-agent Knowledge Management Architecture">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)" />
+              </marker>
+            </defs>
+
+            <!-- Col 1 -->
+            <rect x="10" y="14" width="235" height="68" rx="8" fill="var(--bg)" stroke="var(--chart-1)" stroke-width="1.5" />
+            <text x="24" y="37" fill="var(--fg)" font-size="13" font-weight="600">Agent 1 · NPS Methodology</text>
+            <text x="24" y="55" fill="var(--muted)" font-size="12">branch: research/nps-methodology</text>
+            <text x="24" y="72" fill="var(--chart-1)" font-size="12">3 PDFs + 2 Web → 5 notes</text>
+
+            <rect x="10" y="100" width="235" height="68" rx="8" fill="var(--bg)" stroke="var(--chart-2)" stroke-width="1.5" />
+            <text x="24" y="123" fill="var(--fg)" font-size="13" font-weight="600">Agent 2 · Verbatim NLP</text>
+            <text x="24" y="141" fill="var(--muted)" font-size="12">branch: research/verbatim-nlp</text>
+            <text x="24" y="158" fill="var(--chart-2)" font-size="12">3 PDFs + 2 Web → 5 notes</text>
+
+            <rect x="10" y="186" width="235" height="68" rx="8" fill="var(--bg)" stroke="var(--chart-3)" stroke-width="1.5" />
+            <text x="24" y="209" fill="var(--fg)" font-size="13" font-weight="600">Agent 3 · Banking CX ROI</text>
+            <text x="24" y="227" fill="var(--muted)" font-size="12">branch: research/cx-banking-roi</text>
+            <text x="24" y="244" fill="var(--chart-3)" font-size="12">4 PDFs + 1 Web → 5 notes</text>
+
+            <!-- Arrows 1->2 -->
+            <line x1="245" y1="48" x2="296" y2="118" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)" />
+            <line x1="245" y1="134" x2="296" y2="134" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)" />
+            <line x1="245" y1="220" x2="296" y2="150" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+            <!-- Col 2 -->
+            <rect x="302" y="54" width="210" height="160" rx="10" fill="var(--bg)" stroke="var(--primary)" stroke-width="1.8" />
+            <text x="318" y="80" fill="var(--fg)" font-size="13" font-weight="600">Reconcile &amp; Validate</text>
+            <text x="318" y="101" fill="var(--muted)" font-size="12">• Merge 3 branches cleanly</text>
+            <text x="318" y="121" fill="var(--muted)" font-size="12">• Fold _incoming_* → index/log</text>
+            <text x="318" y="141" fill="var(--muted)" font-size="12">• Add cross-topic [[links]]</text>
+            <text x="318" y="161" fill="var(--muted)" font-size="12">• Run scripts/kb_health.py</text>
+            <rect x="318" y="176" width="178" height="24" rx="5" fill="var(--surface)" />
+            <text x="328" y="192" fill="var(--success)" font-size="12" font-weight="600">✓ 203 links · 0 errors</text>
+
+            <!-- Arrows 2->3 -->
+            <line x1="512" y1="104" x2="564" y2="62" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)" />
+            <line x1="512" y1="134" x2="564" y2="134" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)" />
+            <line x1="512" y1="164" x2="564" y2="206" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+            <!-- Col 3 -->
+            <rect x="570" y="20" width="335" height="66" rx="8" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="584" y="42" fill="var(--fg)" font-size="13" font-weight="600">Track A · Git Markdown Wiki (Active Now)</text>
+            <text x="584" y="61" fill="var(--muted)" font-size="12">Obsidian/Logseq + QMD &amp; Basic Memory MCP</text>
+
+            <rect x="570" y="101" width="335" height="66" rx="8" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="584" y="123" fill="var(--fg)" font-size="13" font-weight="600">Track B · Knowledge Graphs (Next Lab)</text>
+            <text x="584" y="142" fill="var(--muted)" font-size="12">Feed same wiki/ into Cognee &amp; Graphiti (Neo4j)</text>
+
+            <rect x="570" y="182" width="335" height="66" rx="8" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5" />
+            <text x="584" y="204" fill="var(--fg)" font-size="13" font-weight="600">Track C · Visual UI + Downstream Outputs</text>
+            <text x="584" y="223" fill="var(--muted)" font-size="12">Open Notebook, n8n Newsletter &amp; experiments/</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card stack-sm">
+          <h3>Why We Separate <code>raw/</code> from <code>wiki/</code></h3>
+          <p class="text-xs muted">
+            <strong style="color: var(--fg);"><code>raw/</code> is your audit trail.</strong> It stores immutable full-text captures (like Docling's 132 KB conversion of Hübner 2024). You never edit it, so you can always verify whether an agent quoted a statistic accurately.
+          </p>
+          <p class="text-xs muted">
+            <strong style="color: var(--fg);"><code>wiki/</code> is your thinking layer.</strong> It distills ~910 KB of raw papers into concise, opinionated, cross-linked syntheses that fit cleanly in an agent's context window and evolve whenever new evidence arrives.
+          </p>
+        </div>
+
+        <div class="card stack-sm">
+          <h3>Your Role as the Human Domain Expert</h3>
+          <p class="text-xs muted">
+            Agents are fast at reading 10 academic PDFs and writing structured notes, <strong>but they lack your retail-banking judgment</strong>. Your highest-leverage job is:
+          </p>
+          <ul class="clean-list text-xs muted">
+            <li>Spot-checking high-stakes numbers against <code>raw/</code></li>
+            <li>Calibrating vendor bias (Bain, Forrester, AWS) vs. academic rigor</li>
+            <li>Adding your own <code>## Practitioner Notes</code> tying theory to bank realities</li>
+            <li>Choosing which open gaps and <code>experiments/</code> to pursue next</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: REVIEW CHECKLIST -->
+    <section id="tab-review" class="tab-panel hidden">
+      <div class="card stack">
+        <div class="row-between">
+          <div>
+            <h2>30-Minute Human-in-the-Loop Review Protocol</h2>
+            <p class="text-xs muted">
+              Work top-to-bottom across 5 layers. Checkmarks persist locally in <code>localStorage</code>.
+            </p>
+          </div>
+          <button id="reset-checks" class="btn" type="button">Reset Checklist</button>
+        </div>
+
+        <div id="checklist-container" class="stack"></div>
+      </div>
+
+      <div class="card stack">
+        <h3>What to Do When You Spot Something During Review</h3>
+        <div class="grid-3 text-xs">
+          <div class="subcard stack-sm">
+            <div style="font-weight: 600; color: var(--error);">If a statistic looks wrong or unsupported</div>
+            <p class="muted">Search the exact number in <code>raw/</code> with <code>rg</code>. If absent or misquoted, correct the wiki note and commit with <code>fix(wiki): ...</code>.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div style="font-weight: 600; color: var(--warning);">If a claim clashes with your bank experience</div>
+            <p class="muted">Keep the paper's finding intact and add a <code>## Practitioner Notes</code> section in the topic page noting <em>why</em> retail banking practice differs.</p>
+          </div>
+          <div class="subcard stack-sm">
+            <div style="font-weight: 600; color: var(--success);">If a web capture looks thin</div>
+            <p class="muted">All 5 web sources used <code>stdlib-fallback</code>. If a page missed charts or JS-rendered tables, run <code>uv sync --extra ingest</code> (Crawl4AI) and re-capture it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CORPUS EXPLORER -->
+    <section id="tab-corpus" class="tab-panel hidden">
+      <div class="card stack">
+        <div class="row-between">
+          <div>
+            <h2>Ingested Corpus Audit (15 Sources)</h2>
+            <p class="text-xs muted">Filter by topic or evidence tier. Each card highlights a specific <strong>Review Watchpoint</strong>.</p>
+          </div>
+          <input id="corpus-search" class="search-input" type="search" placeholder="Search title, author, finding..." />
+        </div>
+
+        <div class="pill-row">
+          <span class="muted" style="margin-right: 4px;">Topic:</span>
+          <button class="pill-btn" data-filter-type="topic" data-value="all" data-active="true">All (15)</button>
+          <button class="pill-btn" data-filter-type="topic" data-value="nps" data-active="false">NPS Methodology (5)</button>
+          <button class="pill-btn" data-filter-type="topic" data-value="nlp" data-active="false">Verbatim NLP (5)</button>
+          <button class="pill-btn" data-filter-type="topic" data-value="roi" data-active="false">Banking CX ROI (5)</button>
+        </div>
+
+        <div class="pill-row">
+          <span class="muted" style="margin-right: 4px;">Evidence Tier:</span>
+          <button class="pill-btn" data-filter-type="rigor" data-value="all" data-active="true">All Tiers</button>
+          <button class="pill-btn" data-filter-type="rigor" data-value="academic" data-active="false">Peer-Reviewed / arXiv (9)</button>
+          <button class="pill-btn" data-filter-type="rigor" data-value="independent" data-active="false">Independent Meta-Review (1)</button>
+          <button class="pill-btn" data-filter-type="rigor" data-value="vendor" data-active="false">Consulting / Vendor — Audit Bias (5)</button>
+        </div>
+      </div>
+
+      <div id="corpus-grid" class="grid-2"></div>
+    </section>
+
+    <!-- TAB 4: KEY TENSIONS & GAPS -->
+    <section id="tab-synthesis" class="tab-panel hidden">
+      <div class="card stack">
+        <div>
+          <h2>4 Cross-Topic Insights You Only Get From a Connected KB</h2>
+          <p class="text-xs muted">
+            These insights surfaced during the reconciliation commit (<code>f32d6f8</code>) when papers from separate Orca branches were cross-linked.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="subcard stack-sm">
+            <div class="text-xs" style="font-weight: 600; color: var(--chart-1);">Tension 1 · Macro Growth vs. Individual Retention</div>
+            <h3>NPS Fails Firm Growth, Yet Extreme Bands Predict Individual Churn</h3>
+            <p class="text-xs muted">
+              <strong>Keiningham (2007)</strong> finds no NPS edge for firm-level banking revenue growth (<em>r</em> = .40, <em>p</em> = .20), and <strong>Fisher &amp; Kordupleski (2018)</strong> critique trichotomization's power loss. Yet <strong>de Haan (2015)</strong> proves extreme-focused metrics (Top-2-Box CSAT + categorical NPS, 98.7% combined Akaike weight) beat linear scales for <em>individual 2-year retention</em>.
+            </p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="text-xs" style="font-weight: 600; color: var(--chart-2);">Tension 2 · The Silent Churn Blind Spot</div>
+            <h3>Survey-Only NPS Misses 97% of Interactions &amp; 60% of Defectors</h3>
+            <p class="text-xs muted">
+              <strong>Kannan (2022)</strong> saw just <strong>2.6%</strong> SMS tNPS capture (75% Promoter skew; Low-tNPS F1 collapsed to 0.04–0.21). Meanwhile <strong>Hübner (2024)</strong> shows <strong>60%</strong> of German retail bank defectors exit silently despite 3.76/5 prior satisfaction — <strong>48%</strong> over fees. Uncoached complaint &amp; app-review NLP closes this blind spot.
+            </p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="text-xs" style="font-weight: 600; color: var(--chart-3);">Tension 3 · Churn Risk ≠ Who You Should Call</div>
+            <h3>24h Detractor Callbacks Need Uplift Guardrails</h3>
+            <p class="text-xs muted">
+              <strong>Bain (2012)</strong> champions 24h manager callbacks and <strong>Forrester (2025)</strong> argues Detractor → Passive maximizes multichannel banking revenue. However, <strong>Ascarza (2018)</strong> proves churn RISK and intervention LIFT share only <strong>6%–16%</strong> top-decile overlap — naive outreach triggers "+2.8 to +3.3 pp" sleeping-dog backfire without RCT holdouts.
+            </p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="text-xs" style="font-weight: 600; color: var(--chart-4);">Consensus · Regulated Banking NLP Architecture</div>
+            <h3>Frontier LLM Teacher → Distilled Deterministic Encoder</h3>
+            <p class="text-xs muted">
+              <strong>TopicGPT (2023)</strong>, <strong>Dunivin (2024)</strong>, <strong>Eugene Yan (2024)</strong>, <strong>Arctic-ABSA (2026)</strong>, and <strong>AWS (2026)</strong> converge: use frontier LLMs with CoT rationales + closed enums + <code>unmapped_other</code> for discovery &amp; labeling, then distill into a 395M ModernBERT / 8B model for deterministic, drift-free production inference.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card stack">
+          <div>
+            <h3>Corpus Balance by Topic &amp; Evidence Tier</h3>
+            <p class="text-xs muted">Watch where vendor/consulting pieces concentrate so you calibrate claims appropriately.</p>
+          </div>
+
+          <div class="stack text-xs">
+            <div>
+              <div class="row-between" style="margin-bottom: 4px;">
+                <strong>NPS Methodology (5)</strong>
+                <span class="muted">3 Academic · 2 Consulting/Research</span>
+              </div>
+              <div class="bar-track">
+                <div style="width: 60%; background: var(--chart-1);" title="3 Academic"></div>
+                <div style="width: 40%; background: var(--warning);" title="2 Consulting/Research"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="row-between" style="margin-bottom: 4px;">
+                <strong>Verbatim NLP &amp; LLM Coding (5)</strong>
+                <span class="muted">3 Academic · 1 Meta-Review · 1 Vendor</span>
+              </div>
+              <div class="bar-track">
+                <div style="width: 60%; background: var(--chart-1);" title="3 Academic"></div>
+                <div style="width: 20%; background: var(--chart-2);" title="1 Independent Meta-Review"></div>
+                <div style="width: 20%; background: var(--warning);" title="1 Vendor"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="row-between" style="margin-bottom: 4px;">
+                <strong>Banking CX ROI (5)</strong>
+                <span class="muted">3 Academic · 2 Consulting</span>
+              </div>
+              <div class="bar-track">
+                <div style="width: 60%; background: var(--chart-1);" title="3 Academic"></div>
+                <div style="width: 40%; background: var(--warning);" title="2 Consulting"></div>
+              </div>
+            </div>
+
+            <div class="legend">
+              <span><span class="legend-dot" style="background: var(--chart-1);"></span>Peer-Reviewed / arXiv (9)</span>
+              <span><span class="legend-dot" style="background: var(--chart-2);"></span>Independent Meta-Review (1)</span>
+              <span><span class="legend-dot" style="background: var(--warning);"></span>Consulting / Vendor (5)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card stack">
+          <div>
+            <h3>3 Honest Evidence Gaps Flagged by Your Agents</h3>
+            <p class="text-xs muted">Instead of hallucinating answers, your agents explicitly documented what was absent in open literature.</p>
+          </div>
+
+          <div class="stack-sm text-xs">
+            <div class="subcard">
+              <strong>1. Post-2022 Rate-Hike Deposit Beta vs. CX</strong>
+              <p class="muted" style="margin-top: 3px;">No open-access paper jointly models retail-bank NPS time series against central-bank interest-rate deposit outflows.</p>
+            </div>
+            <div class="subcard">
+              <strong>2. Public 6- &amp; 12-Month Callback RCT Lift</strong>
+              <p class="muted" style="margin-top: 3px;">Bain cites Schwab's 24h Detractor callback qualitatively, but no public banking RCT reports controlled retention lift.</p>
+            </div>
+            <div class="subcard">
+              <strong>3. Benchmarked Banking Customer Effort (CES) Lexicon</strong>
+              <p class="muted" style="margin-top: 3px;">No paper yet validates an LLM effort/friction taxonomy on real retail banking verbatims (prime candidate for <code>experiments/</code>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ROADMAP -->
+    <section id="tab-next" class="tab-panel hidden">
+      <div class="card stack">
+        <div>
+          <h2>Now That You Have a Real 15-Source Corpus — What's Next?</h2>
+          <p class="text-xs muted">
+            With 15 cross-linked sources live in <code>wiki/</code>, all three exploration tracks and practical data-analysis labs are unlocked.
+          </p>
+        </div>
+
+        <div class="grid-2 text-xs">
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <h3>Step 1 · Finish Human Review (Track A)</h3>
+              <span class="badge">~30 min</span>
+            </div>
+            <p class="muted">
+              Open <code>wiki/</code> in Obsidian/Logseq, work through Tab 2's checklist, add your own retail-banking <code>## Practitioner Notes</code>, and run <code>qmd update &amp;&amp; qmd embed</code> so local hybrid search is live.
+            </p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <h3>Step 2 · Benchmark Track A vs. B vs. C</h3>
+              <span class="badge">Weekend Lab</span>
+            </div>
+            <p class="muted">
+              Feed the exact same 15 notes into <strong>Cognee / Graphiti</strong> (<code>labs/track-b-knowledge-graph/</code>) and <strong>Open Notebook</strong> (<code>labs/track-c-visual-and-automation/</code>), then run the 5 benchmark questions in <code>scripts/compare_tracks.py</code> to see firsthand where Markdown Wiki vs. Knowledge Graphs vs. NotebookLM-style RAG shine.
+            </p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <h3>Step 3 · Run First KB-Grounded Experiment</h3>
+              <span class="badge">Data Science</span>
+            </div>
+            <p class="muted">
+              Use the <code>analyze-with-kb</code> skill in Orca.dev to build one of the 6 proposed experiments — e.g., Monte Carlo <strong>NPS trichotomization power simulation</strong>, synthetic <strong>Ascarza uplift vs. churn-risk callback simulator</strong>, or <strong>CFPB verbatim coding benchmark</strong> using the Pydantic schema already written in <code>wiki/topics/verbatim-nlp-and-llm-coding.md</code>.
+            </p>
+          </div>
+
+          <div class="subcard stack-sm">
+            <div class="row-between">
+              <h3>Step 4 · Upgrade Your AI Newsletter</h3>
+              <span class="badge">Automation</span>
+            </div>
+            <p class="muted">
+              Build a PydanticAI or n8n workflow backed by <code>wiki/log.md</code> so your weekly newsletter auto-deduplicates, verifies links, renders HTML, and feeds its top 1–2 articles right back into <code>wiki/</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // --- Theme Toggle (respects OS preference, persists locally) ---
+    const THEME_KEY = 'nps_cx_kb_theme_v1';
+    const rootEl = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+
+    function applyTheme(theme) {
+      rootEl.setAttribute('data-theme', theme);
+      themeBtn.textContent = theme === 'dark' ? '☀ Light Mode' : '☾ Dark Mode';
+    }
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem(THEME_KEY); } catch (_) {}
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    themeBtn.addEventListener('click', () => {
+      const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+    });
+
+    // --- Data ---
+    const CHECKLIST_GROUPS = [
+      {
+        layer: "Layer 1 · Structural & Provenance Integrity (Automated — ~2 min)",
+        badge: "Already Verified",
+        badgeColor: "var(--success)",
+        items: [
+          {
+            id: "c1",
+            title: "Confirm kb_health.py passes locally (20 notes, 203 wikilinks, 0 errors)",
+            detail: "Already green on origin/main. Re-run <code>python3 scripts/kb_health.py</code> after any manual edits in Obsidian."
+          },
+          {
+            id: "c2",
+            title: "Verify all 15 wiki notes link to real local raw/ captures (15/15 OK)",
+            detail: "All 10 PDFs were parsed cleanly via Docling (32–132 KB each). The 5 web articles used <code>stdlib-fallback</code> (8–68 KB) — skim <code>raw/web/2026-11-29-bain-three-types-of-nps.md</code> (43 lines) and <code>forrester-2025</code> (53 lines) to confirm no key chart text was dropped."
+          }
+        ]
+      },
+      {
+        layer: "Layer 2 · Spot-Check Load-Bearing Statistics Against raw/ (~10 min)",
+        badge: "High Leverage",
+        badgeColor: "var(--primary)",
+        items: [
+          {
+            id: "c3",
+            title: "Verify Kannan (2022) numbers in raw/pdfs/2026-11-29-kannan-2022-predicting-tnps-ml.md",
+            detail: "Spot-check: 7,707 / 287,729 (2.6% response rate), 75% Promoter skew, and Low-tNPS F-measure collapse (0.043–0.213)."
+          },
+          {
+            id: "c4",
+            title: "Verify Hübner (2024) banking closure stats in raw/pdfs/2026-11-29-hubner-2024-customer-recovery-retail-banking.md",
+            detail: "Spot-check: n = 275 Sparkasse closures, 48.0% pricing/fee driver, 60.0% silent exit, 21.1% save attempt, and 2.28/5 post-exit return willingness."
+          },
+          {
+            id: "c5",
+            title: "Verify Ascarza (2018) uplift findings in raw/pdfs/2026-11-29-ascarza-2018-retention-futility.md",
+            detail: "Spot-check: 6%–16% RISK vs. LIFT top-decile overlap, +4.1 to +8.7 pp lift over risk targeting, and +2.8 to +3.3 pp sleeping-dog harm."
+          },
+          {
+            id: "c6",
+            title: "Verify Arctic-ABSA (2026) benchmarks in raw/pdfs/2026-11-29-arctic-absa-reasoning-infused-llms.md",
+            detail: "Spot-check: 395M ModernBERT / 8B Llama 3.1 beating GPT-4o &amp; Claude 3.5 Sonnet on FABSA (96.45% / 97.17%) and SENTFIN (90.98% / 91.53%)."
+          }
+        ]
+      },
+      {
+        layer: "Layer 3 · Commercial & Vendor Bias Calibration (~8 min)",
+        badge: "Domain Lens",
+        badgeColor: "var(--warning)",
+        items: [
+          {
+            id: "c7",
+            title: "Audit Bain (2012, 2021) and Forrester (2025) commercial framing",
+            detail: "Check that cross-sectional NPV multiples ($10k affluent gap) and intention-based scenario models stay clearly separated from causal RCT evidence."
+          },
+          {
+            id: "c8",
+            title: "Audit AWS (2026) complaint-agent claims vs. sample size",
+            detail: "Note that 97.5% detection / 18s triage comes from only 50 synthetic transcripts without multi-class F1 or Cohen's kappa — treat as an architecture pattern, not an audited accuracy benchmark."
+          }
+        ]
+      },
+      {
+        layer: "Layer 4 · Domain Sanity Check & Personal Annotations (~7 min)",
+        badge: "Your Edge",
+        badgeColor: "var(--chart-2)",
+        items: [
+          {
+            id: "c9",
+            title: "Read the 3 wiki/topics/*.md pages in Obsidian or VS Code",
+            detail: "Focus on 'Contradictions &amp; Evolution Over Time' in <code>nps-methodology-and-critiques.md</code> and the Pydantic <code>VerbatimCodingRecord</code> schema in <code>verbatim-nlp-and-llm-coding.md</code>."
+          },
+          {
+            id: "c10",
+            title: "Add 1–2 'Practitioner Notes' bullets reflecting real retail banking realities",
+            detail: "Without adding any confidential data, note which findings match or diverge from real retail bank governance (e.g., survey throttling, mobile app friction, fee-waiver save desks)."
+          }
+        ]
+      },
+      {
+        layer: "Layer 5 · Close the Loop & Prepare Next Sprint (~3 min)",
+        badge: "Next Step",
+        badgeColor: "var(--chart-4)",
+        items: [
+          {
+            id: "c11",
+            title: "Index the new wiki locally with QMD (qmd update && qmd embed)",
+            detail: "Also verify Basic Memory sees all 20 notes so your Orca agents can search them via MCP in future sessions."
+          },
+          {
+            id: "c12",
+            title: "Pick your next experiment: Track B/C benchmark OR an experiments/ notebook",
+            detail: "Run <code>python3 scripts/compare_tracks.py --list</code> to evaluate all 3 KB tracks on the exact same 5 NPS/CX benchmark questions."
+          }
+        ]
+      }
+    ];
+
+    const SOURCES = [
+      {
+        title: "A Longitudinal Examination of Net Promoter and Firm Revenue Growth",
+        year: 2007,
+        topic: "nps",
+        rigor: "academic",
+        extractor: "docling",
+        sizeKb: 67,
+        path: "wiki/papers/keiningham-2007-longitudinal-nps.md",
+        takeaway: "Tests NPS vs. 10 loyalty/satisfaction metrics (incl. Banking) across 21 firms & ACSI; finds no NPS superiority for firm revenue growth (r = .40, p = .20).",
+        watchpoint: "Evaluates firm-level revenue growth (small firm N per industry); pair with de Haan (2015) for customer-level retention."
+      },
+      {
+        title: "What's Wrong with Net-Promoter Score?",
+        year: 2018,
+        topic: "nps",
+        rigor: "academic",
+        extractor: "docling",
+        sizeKb: 34,
+        path: "wiki/papers/fisher-kordupleski-2018-critical-review-nps.md",
+        takeaway: "Statisticians' critique of 0–10 trichotomization information loss, observational transactional sampling, and high Australian bank NPS prior to the 2018 Royal Commission.",
+        watchpoint: "Advocates Customer Value Management (CVM) trees; check if authors have commercial CVM consulting ties alongside statistical rigor."
+      },
+      {
+        title: "Prediction of Customer Transactional NPS (tNPS) Using Machine Learning",
+        year: 2022,
+        topic: "nps",
+        rigor: "academic",
+        extractor: "docling",
+        sizeKb: 32,
+        path: "wiki/papers/kannan-2022-predicting-tnps-ml.md",
+        takeaway: "287,729 service requests yield just 2.6% SMS response rate (75% Promoter); ML achieves 0.876 High-tNPS F1 but collapses to 0.043–0.213 on Low-tNPS.",
+        watchpoint: "Telecom dataset (not retail banking) and no SMOTE/IPW imbalance correction — directly motivates Experiment 2."
+      },
+      {
+        title: "Three Types of Net Promoter Scores",
+        year: 2021,
+        topic: "nps",
+        rigor: "vendor",
+        extractor: "stdlib-fallback",
+        sizeKb: 8,
+        path: "wiki/sources/bain-three-types-of-nps.md",
+        takeaway: "Bain splits NPS into Competitive Benchmark, Relationship, and Experience/Transactional; recommends 90-day throttling and concedes dissatisfied-customer opt-out.",
+        watchpoint: "Bain owns the NPS® trademark; short raw capture (43 lines) — verify no diagram text was omitted."
+      },
+      {
+        title: "Gaming the Score: When Feedback Becomes Fiction",
+        year: 2026,
+        topic: "nps",
+        rigor: "vendor",
+        extractor: "stdlib-fallback",
+        sizeKb: 14,
+        path: "wiki/sources/ipsos-gaming-the-score.md",
+        takeaway: "Catalogs 7 frontline Goodhart's Law survey-gaming patterns (begging, selective routing, call hang-ups, red/green scales) and a 3-pillar audit/incentive framework.",
+        watchpoint: "Market-research firm thought leadership (Ipsos); strong taxonomy of gaming behaviors, qualitative rather than empirical prevalence rates."
+      },
+      {
+        title: "TopicGPT: A Prompt-based Topic Modeling Framework",
+        year: 2023,
+        topic: "nlp",
+        rigor: "academic",
+        extractor: "docling",
+        sizeKb: 130,
+        path: "wiki/papers/topicgpt-prompt-based-topic-modeling.md",
+        takeaway: "Prompt-based LLM induction + embedding similarity pruning (>=0.5) + quote-grounded assignment beats BERTopic & LDA on human alignment; 5+ few-shot seeds hurt.",
+        watchpoint: "Benchmarked on Wikipedia & Congressional Bills, not short noisy banking verbatims; recurring API cost ($88–$155 per 14k–33k docs)."
+      },
+      {
+        title: "Scalable Qualitative Coding with LLMs: CoT Reasoning Matches Humans",
+        year: 2024,
+        topic: "nlp",
+        rigor: "academic",
+        extractor: "docling",
+        sizeKb: 46,
+        path: "wiki/papers/llm-qualitative-coding-cot-reliability.md",
+        takeaway: "GPT-4 with Chain-of-Thought rationales before labels + per-code decomposition reaches Cohen's kappa 0.60–1.00 (mean 0.68), while GPT-3.5 fails (mean 0.34).",
+        watchpoint: "Sociological text corpus (not banking); verify how per-code decomposition scales to 10+ banking root-cause categories."
+      },
+      {
+        title: "Large-Scale Aspect-Based Sentiment Analysis with Reasoning-Infused LLMs",
+        year: 2026,
+        topic: "nlp",
+        rigor: "academic",
+        extractor: "docling",
+        sizeKb: 63,
+        path: "wiki/papers/arctic-absa-reasoning-infused-llms.md",
+        takeaway: "395M ModernBERT & 8B Llama 3.1 trained with CoT-infused synthetic data beat GPT-4o & Claude 3.5 Sonnet by +7–19 pp on FABSA reviews and SENTFIN financial text.",
+        watchpoint: "395M encoder runs one forward pass per candidate aspect; check latency vs. 8B single-pass JSON decoder if you have >15 aspects."
+      },
+      {
+        title: "Evaluating the Effectiveness of LLM-Evaluators (LLM-as-Judge)",
+        year: 2024,
+        topic: "nlp",
+        rigor: "independent",
+        extractor: "stdlib-fallback",
+        sizeKb: 68,
+        path: "wiki/sources/eugene-yan-llm-evaluators-guide.md",
+        takeaway: "Meta-review of ~24 studies: prefer binary/categorical labels + Cohen's kappa over Likert scales; warns of criteria drift, position/verbosity bias, and recommends distillation.",
+        watchpoint: "Independent practitioner synthesis (very thorough 68 KB capture); double-check underlying primary papers before citing exact bias percentages externally."
+      },
+      {
+        title: "Automate Customer Complaint Classification with AI Agents on AWS",
+        year: 2026,
+        topic: "nlp",
+        rigor: "vendor",
+        extractor: "stdlib-fallback",
+        sizeKb: 19,
+        path: "wiki/sources/aws-financial-complaint-classification-agents.md",
+        takeaway: "FINRA/CFPB/FCA triage reference architecture separating complaint detection, externalized taxonomy KB, severity/urgency scoring, PII redaction, and HITL gates.",
+        watchpoint: "AWS vendor blog evaluated on only 50 synthetic transcripts with no Cohen's kappa or multi-class F1 — use for architecture, not accuracy claims."
+      },
+      {
+        title: "The Predictive Ability of Different Customer Feedback Metrics for Retention",
+        year: 2015,
+        topic: "roi",
+        rigor: "academic",
+        extractor: "docling",
+        sizeKb: 107,
+        path: "wiki/papers/de-haan-2015-customer-feedback-metrics-retention.md",
+        takeaway: "93 firms / 18 industries (incl. 5 Dutch retail banks): Top-2-Box CSAT + official categorical NPS capture 98.7% Akaike weight for 2-yr retention; Promoters respond more (p=0.005).",
+        watchpoint: "Dutch retail bank subsample is small (n = 74) and relies on self-reported retention; no single CFM predicted between-bank competitive retention."
+      },
+      {
+        title: "Retention Futility: Targeting High-Risk Customers Might Be Ineffective",
+        year: 2018,
+        topic: "roi",
+        rigor: "academic",
+        extractor: "docling",
+        sizeKb: 106,
+        path: "wiki/papers/ascarza-2018-retention-futility.md",
+        takeaway: "Two field RCTs + uplift random forests prove churn RISK != intervention LIFT (6%–16% top-decile overlap; +4.1–8.7 pp lift; sleeping-dog backfire); introduces Value-LIFT.",
+        watchpoint: "RCTs are non-bank subscription sectors (30-day & 1-year horizons), though Value-LIFT directly generalizes to multi-product retail banking."
+      },
+      {
+        title: "Determinants of Customer Recovery in Retail Banking (German Case Study)",
+        year: 2024,
+        topic: "roi",
+        rigor: "academic",
+        extractor: "docling",
+        sizeKb: 132,
+        path: "wiki/papers/hubner-2024-customer-recovery-retail-banking.md",
+        takeaway: "275 closed Sparkasse checking accounts: 48.0% exited over fees despite 3.76/5 satisfaction, 60.0% left silently (45.5% automated switch), and post-exit return willingness is low (2.28/5).",
+        watchpoint: "Single German regional savings bank (n = 275) using stated post-exit willingness to return (GWR) rather than observed win-back conversion."
+      },
+      {
+        title: "Customer Loyalty in Retail Banking: Global Edition 2012",
+        year: 2012,
+        topic: "roi",
+        rigor: "vendor",
+        extractor: "docling",
+        sizeKb: 104,
+        path: "wiki/papers/bain-2012-customer-loyalty-retail-banking.md",
+        takeaway: "14-country survey (n = 150,100): affluent Promoter NPV gaps (~$10k), Schwab 24h Detractor callbacks, and routine digital delighters vs. high-stakes friction (onboarding, fraud, lost card).",
+        watchpoint: "14 years old (2012) + Bain consulting report; cross-sectional correlations (not causal RCTs) and no controlled 6/12-month callback retention lift."
+      },
+      {
+        title: "NPS: Most Industries Should Focus On Eliminating Detractors To Boost Growth",
+        year: 2025,
+        topic: "roi",
+        rigor: "vendor",
+        extractor: "stdlib-fallback",
+        sizeKb: 11,
+        path: "wiki/sources/forrester-2025-nps-eliminating-detractors.md",
+        takeaway: "7-scenario Monetary-Impact analysis (2022–2024 CX benchmarks): Detractor → Passive yields highest revenue lift in multichannel banking (vs. Passive → Promoter in investment firms).",
+        watchpoint: "Forrester blog summary (53 lines) promoting paid Monetary-Impact Calculator; modeled on survey behavioral intentions rather than core-banking ledgers."
+      }
+    ];
+
+    // --- Tabs ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+      });
+    });
+
+    // --- Checklist ---
+    const STORAGE_KEY = 'nps_cx_kb_review_v1';
+    let checkedState = {};
+    try { checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) { checkedState = {}; }
+
+    function updateProgress() {
+      const total = CHECKLIST_GROUPS.reduce((acc, g) => acc + g.items.length, 0);
+      const done = Object.values(checkedState).filter(Boolean).length;
+      document.getElementById('header-progress-text').textContent = `${done} / ${total}`;
+      document.getElementById('header-progress-bar').style.width = `${Math.round((done / total) * 100)}%`;
+    }
+
+    function saveChecks() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState)); } catch (_) {}
+      updateProgress();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = CHECKLIST_GROUPS.map(group => `
+        <div class="subcard stack">
+          <div class="row-between">
+            <h3>${group.layer}</h3>
+            <span class="badge" style="border-color: ${group.badgeColor}; color: ${group.badgeColor}; background: transparent;">${group.badge}</span>
+          </div>
+          <div class="stack-sm">
+            ${group.items.map(item => `
+              <label class="check-item">
+                <input type="checkbox" data-id="${item.id}" ${checkedState[item.id] ? 'checked' : ''} />
+                <div class="check-body">
+                  <div class="check-title">${item.title}</div>
+                  <div class="text-xs muted" style="margin-top: 2px;">${item.detail}</div>
+                </div>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          checkedState[cb.dataset.id] = cb.checked;
+          saveChecks();
+        });
+      });
+      updateProgress();
+    }
+
+    document.getElementById('reset-checks').addEventListener('click', () => {
+      checkedState = {};
+      saveChecks();
+      renderChecklist();
+    });
+
+    // --- Corpus Explorer ---
+    let activeTopic = 'all';
+    let activeRigor = 'all';
+    let searchTerm = '';
+
+    const TOPIC_META = {
+      nps: { label: 'NPS Methodology', color: 'var(--chart-1)' },
+      nlp: { label: 'Verbatim NLP', color: 'var(--chart-2)' },
+      roi: { label: 'Banking CX ROI', color: 'var(--chart-3)' }
+    };
+
+    const RIGOR_META = {
+      academic: { label: 'Peer-Reviewed / arXiv', color: 'var(--success)' },
+      independent: { label: 'Independent Meta-Review', color: 'var(--chart-4)' },
+      vendor: { label: 'Consulting / Vendor (Audit Bias)', color: 'var(--warning)' }
+    };
+
+    function renderCorpus() {
+      const grid = document.getElementById('corpus-grid');
+      const filtered = SOURCES.filter(s => {
+        if (activeTopic !== 'all' && s.topic !== activeTopic) return false;
+        if (activeRigor !== 'all' && s.rigor !== activeRigor) return false;
+        if (searchTerm) {
+          const hay = `${s.title} ${s.takeaway} ${s.watchpoint} ${s.path} ${s.year}`.toLowerCase();
+          if (!hay.includes(searchTerm)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card muted text-xs" style="grid-column: 1 / -1; text-align: center;">No sources match your current filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => {
+        const tm = TOPIC_META[s.topic];
+        const rm = RIGOR_META[s.rigor];
+        return `
+          <article class="source-card">
+            <div class="stack-sm">
+              <div class="row-between text-xs">
+                <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                  <span class="tag" style="border-color: ${tm.color}; color: ${tm.color};">${tm.label}</span>
+                  <span class="tag" style="border-color: ${rm.color}; color: ${rm.color};">${rm.label}</span>
+                </div>
+                <span class="mono muted">${s.year} · ${s.sizeKb} KB</span>
+              </div>
+              <h3>${s.title}</h3>
+              <p class="text-xs muted">${s.takeaway}</p>
+            </div>
+            <div class="source-footer">
+              <div class="subcard text-xs" style="padding: 10px 12px;">
+                <strong>Review watchpoint: </strong><span class="muted">${s.watchpoint}</span>
+              </div>
+              <div class="row-between text-xs muted">
+                <a href="../${s.path}" target="_blank" rel="noopener"><code>${s.path}</code></a>
+                <span class="badge">${s.extractor}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.filterType;
+        const val = btn.dataset.value;
+        if (type === 'topic') activeTopic = val;
+        if (type === 'rigor') activeRigor = val;
+        document.querySelectorAll(`.pill-btn[data-filter-type="${type}"]`).forEach(b => {
+          b.dataset.active = (b === btn) ? 'true' : 'false';
+        });
+        renderCorpus();
+      });
+    });
+
+    document.getElementById('corpus-search').addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderCorpus();
+    });
+
+    renderChecklist();
+    renderCorpus();
+  </script>
+</body>
+</html>

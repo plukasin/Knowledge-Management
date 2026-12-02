@@ -34,6 +34,7 @@ Knowledge-Management/
 │   ├── track-a-markdown-wiki/
 │   ├── track-b-knowledge-graph/
 │   └── track-c-visual-and-automation/
+├── docs/explainer.html         # Interactive offline-ready KM explainer & review workbench
 ├── mcp/                        # Additional MCP config templates
 └── experiments/                # Data analysis notebooks/scripts on public/synthetic CX data
 ```
